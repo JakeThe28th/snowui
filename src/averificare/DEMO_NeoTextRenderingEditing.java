@@ -10,11 +10,9 @@ import frost3d.enums.CursorType;
 import frost3d.implementations.SimpleCanvas;
 import frost3d.implementations.SimpleTextRenderer;
 import frost3d.implementations.SimpleWindow;
-import frost3d.utility.Log;
 import frost3d.utility.Rectangle;
 import neotext.text.NTTextUnit;
 import neotext.layout.NTEditor;
-import neotext.text.NTSimpleFontRenderer;
 
 public class DEMO_NeoTextRenderingEditing {
 

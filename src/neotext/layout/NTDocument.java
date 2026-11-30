@@ -12,10 +12,9 @@ import frost3d.implementations.SimpleCanvas;
 import frost3d.utility.Rectangle;
 import neotext.text.NTTextUnit;
 import neotext.text.NTTextUnit.NTPostRenderInfo;
-import snowui.coss.enums.Color;
 
 public class NTDocument {
-	
+		
 	private static final Vector4f WHITE = new Vector4f(1,1,1,1);
 	
 	public record CharacterInfo(Rectangle area, NTTextUnit source, int source_char, int real_char) {}
@@ -42,7 +41,6 @@ public class NTDocument {
 	
 	public NTDocument() {
 		document_canvas = new SimpleCanvas();
-		document_canvas.adopt(new Framebuffer(400, 400));
 	}
 	
 	{
@@ -101,7 +99,7 @@ public class NTDocument {
 			Framebuffer old = document_canvas.framebuffer();
 			document_canvas.adopt(new Framebuffer(area.width(), area.height()));
 			document_canvas.clear_color(1, 1, 1, 0);
-			old.free();
+			if (old != null) old.free();
 		}
 		
 		if (should_rerender_frame) {
