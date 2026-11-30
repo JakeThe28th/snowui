@@ -187,5 +187,9 @@ public class GUINeoTextBox extends GUIElement implements GUIScrollable.CanHandle
 	public void finish_on_enter(boolean b) {
 		text.text_editor.finish_on_enter(b);
 	}
+
+	public void free() {
+		document().free();
+	}
 	
 }

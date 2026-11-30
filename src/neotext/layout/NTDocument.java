@@ -281,5 +281,9 @@ public class NTDocument {
 	public ArrayList<NTTextUnit> units() {
 		return document;
 	}
+	
+	public void free() {
+		if (document_canvas.framebuffer() != null) document_canvas.framebuffer().free();
+	}
 
 }
