@@ -90,6 +90,7 @@ public abstract class GUIElement {
 	protected void should_update			(boolean v) { should_update 			= v; }
 	protected void should_recalculate_size	(boolean v) { 
 		should_recalculate_size 	= v; 
+		// TODO : only do this if a size change is actually needed
 		if (parent() != null) parent().should_recalculate_size(v); 
 	}
 	protected void should_cache_style		(boolean v) { should_cache_style 		= v; }

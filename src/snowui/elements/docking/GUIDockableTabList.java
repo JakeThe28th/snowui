@@ -145,6 +145,10 @@ public class GUIDockableTabList extends GUIElement implements SubElementReplacea
 		
 		current_tab_index = i;
 		tab_display_elements.get(current_tab_index).set(PredicateKey.SELECTED, true);
+		
+		// TODO: somehow the code still works without this line EXCEPT for top-aligned
+		//       full labels so probably investigate why it works even though it shouldnt
+		should_update(true);
 	}
 	
 	// -- == ------- GUI Code ------- == -- //
