@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import frost3d.enums.IconType;
 import frost3d.utility.Rectangle;
 import snowui.GUIInstance;
+import snowui.coss.enums.Constant;
 import snowui.coss.enums.PredicateKey;
 import snowui.elements.abstracts.GUIElement;
 import snowui.elements.base.GUIIcon;
@@ -30,6 +31,21 @@ public class GUIDockableTabList extends GUIElement implements SubElementReplacea
 	 * so... (excluding the URL bar style tabs)
 	 * 
 	 *  */
+	
+	private static class Wrap extends GUIElement {
+		GUIElement element;
+		public Wrap(GUIElement e) { element = e; registerSubElement(e); e.set(PredicateKey.DISABLED, true); }
+		@Override
+		public void recalculateSize(GUIInstance gui) {
+			unpadded_height = element.height();
+			unpadded_width = element.width();
+		}
+		@Override
+		public void updateDrawInfo(GUIInstance gui) {
+			hover_rectangle(aligned_limit_rectangle());
+			element.limit_rectangle(aligned_limit_rectangle());
+		}
+	}
 	
 	// -- == ----- Visual Settings ----- == -- //
 	
@@ -116,14 +132,17 @@ public class GUIDockableTabList extends GUIElement implements SubElementReplacea
 		// add new versions
 		for (TabInfo tab : tabs) {
 			GUIElement display = null;
+			Wrap	   wrap	   = null;
 			int tab_index = tabs.indexOf(tab);
 			switch (display_mode) {
-				case FULL: 		display = new GUIText(tab.title()) { @Override public void onSingleClick() { setCurrentTab(tab_index); }} ; break;
-				case ICON_ONLY: display = new GUIIcon(tab.icon()) { @Override public void onSingleClick() { setCurrentTab(tab_index); }} ; break;
+				case FULL: 		display = new GUIText(tab.title()) ; break;
+				case ICON_ONLY: display = new GUIIcon(tab.icon()); break;
 			}
-			display.identifier("dockable_tab");
-			tab_display_elements.add(display);
-			registerSubElement(display);
+			wrap = new Wrap(display) { @Override public void onSingleClick() { setCurrentTab(tab_index); } };
+			display .identifier(tabs_inner_style);
+			wrap    .identifier(tabs_style);
+			tab_display_elements.add(wrap);
+			registerSubElement(wrap);
 		}
 		
 		if (current_tab_content != null) {
@@ -149,6 +168,19 @@ public class GUIDockableTabList extends GUIElement implements SubElementReplacea
 		// TODO: somehow the code still works without this line EXCEPT for top-aligned
 		//       full labels so probably investigate why it works even though it shouldnt
 		should_update(true);
+	}
+	
+	String tabs_style 		= "dockable_tab";
+	String tabs_inner_style = "dockable_tab_inner";
+
+	public void setTabsStyle(String string) {
+		tabs_style = string;
+		refreshTabDisplayElements();
+	}
+	
+	public void setTabsInnerStyle(String string) {
+		tabs_inner_style = string;
+		refreshTabDisplayElements();
 	}
 	
 	// -- == ------- GUI Code ------- == -- //
@@ -225,6 +257,9 @@ public class GUIDockableTabList extends GUIElement implements SubElementReplacea
 				case LEFT:
 				case RIGHT: {
 					int hh = display_tab.height();
+					if (display_tab.style().min_height().constant() == Constant.CONTAINER) {
+						hh = b.height() / tab_display_elements().size();
+					}
 					var l = new Rectangle(tab_bar_left, tab_bar_top + yy, tab_bar_left + tab_bar_width, tab_bar_top + yy + hh);
 					display_tab.limit_rectangle(l);
 					yy += hh;
@@ -232,6 +267,9 @@ public class GUIDockableTabList extends GUIElement implements SubElementReplacea
 				case TOP:
 				case BOTTOM: {
 					int ww = display_tab.width();
+					if (display_tab.style().min_width().constant() == Constant.CONTAINER) {
+						ww = b.width() / tab_display_elements().size();
+					}
 					var l = new Rectangle(tab_bar_left + xx, tab_bar_top, tab_bar_left + xx + ww, tab_bar_top + tab_bar_height);
 					display_tab.limit_rectangle(l);
 					xx += ww; }
