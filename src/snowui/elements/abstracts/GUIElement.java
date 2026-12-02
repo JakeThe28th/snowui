@@ -296,9 +296,22 @@ public abstract class GUIElement {
 	
 	// -- == ... == -- //
 	
+	int		click_count			  = 0;
+	long	last_click_time		  = System.currentTimeMillis();
+		
 	private void triggerOnSingleClick(GUIInstance gui) {
 		onSingleClick(); 
 		onSingleClick(gui);
+	}
+	
+	private void triggerOnDoubleClick(GUIInstance gui) {
+		onDoubleClick(); 
+		onDoubleClick(gui);
+	}
+
+	private void triggerOnManyClick(GUIInstance gui) {
+		onManyClick(); 
+		onManyClick(gui);
 	}
 	
 	private void triggerOnPress(GUIInstance gui) {
@@ -318,7 +331,14 @@ public abstract class GUIElement {
 		onRelease(gui);
 		
 		if (gui.last_pressed_element() == this) {
-			triggerOnSingleClick(gui);
+			if (System.currentTimeMillis() - last_click_time > 500) click_count = 0;
+			click_count++;
+			switch (click_count) {
+				case  1: triggerOnSingleClick (gui); break;
+				case  2: triggerOnDoubleClick (gui); break;
+				default: triggerOnManyClick   (gui); break;
+			}
+			last_click_time = System.currentTimeMillis();
 		}
 		
 	}
@@ -341,6 +361,7 @@ public abstract class GUIElement {
 	public void onHover			()  { }
 	public void onSingleClick	()  { }
 	public void onDoubleClick	()  { }
+	public void onManyClick		()  { }
 	
 	public void onPress			(GUIInstance gui)  { }
 	public void onHold			(GUIInstance gui)  { }
@@ -348,6 +369,7 @@ public abstract class GUIElement {
 	public void onHover			(GUIInstance gui)  { }
 	public void onSingleClick	(GUIInstance gui)  { }
 	public void onDoubleClick	(GUIInstance gui)  { }
+	public void onManyClick		(GUIInstance gui)  { }
 	
 	/* -- Internal callbacks -- */
 	protected void onLimitRectangleChange() { }
