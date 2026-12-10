@@ -299,6 +299,11 @@ public abstract class GUIElement {
 	int		click_count			  = 0;
 	long	last_click_time		  = System.currentTimeMillis();
 		
+	private void triggerOnAnyNumberOfClicks(GUIInstance gui) {
+		onAnyNumberOfClicks(); 
+		onAnyNumberOfClicks(gui);
+	}
+	
 	private void triggerOnSingleClick(GUIInstance gui) {
 		onSingleClick(); 
 		onSingleClick(gui);
@@ -331,6 +336,7 @@ public abstract class GUIElement {
 		onRelease(gui);
 		
 		if (gui.last_pressed_element() == this) {
+			triggerOnAnyNumberOfClicks(gui);
 			if (System.currentTimeMillis() - last_click_time > 500) click_count = 0;
 			click_count++;
 			switch (click_count) {
@@ -355,21 +361,23 @@ public abstract class GUIElement {
 	}
 	
 	/* -- Callbacks -- */
-	public void onPress			() 	{ }
-	public void onHold			()  { }
-	public void onRelease		()  { }
-	public void onHover			()  { }
-	public void onSingleClick	()  { }
-	public void onDoubleClick	()  { }
-	public void onManyClick		()  { }
+	public void onPress				() 	{ }
+	public void onHold				()  { }
+	public void onRelease			()  { }
+	public void onHover				()  { }
+	public void onSingleClick		()  { }
+	public void onDoubleClick		()  { }
+	public void onManyClick			()  { }
+	public void onAnyNumberOfClicks	() {}
 	
-	public void onPress			(GUIInstance gui)  { }
-	public void onHold			(GUIInstance gui)  { }
-	public void onRelease		(GUIInstance gui)  { }
-	public void onHover			(GUIInstance gui)  { }
-	public void onSingleClick	(GUIInstance gui)  { }
-	public void onDoubleClick	(GUIInstance gui)  { }
-	public void onManyClick		(GUIInstance gui)  { }
+	public void onPress				(GUIInstance gui)  { }
+	public void onHold				(GUIInstance gui)  { }
+	public void onRelease			(GUIInstance gui)  { }
+	public void onHover				(GUIInstance gui)  { }
+	public void onSingleClick		(GUIInstance gui)  { }
+	public void onDoubleClick		(GUIInstance gui)  { }
+	public void onManyClick			(GUIInstance gui)  { }
+	public void onAnyNumberOfClicks	(GUIInstance gui)  { }
 	
 	/* -- Internal callbacks -- */
 	protected void onLimitRectangleChange() { }
