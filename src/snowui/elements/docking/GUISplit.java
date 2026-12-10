@@ -156,6 +156,9 @@ public class GUISplit extends GUIElement implements SubElementReplaceable {
 			can_drag = false;
 		}
 		
+		if (first  instanceof GUISplit.ForceTightSplit) { can_drag = false; }
+		if (second instanceof GUISplit.ForceTightSplit) { can_drag = false; }
+
 		return can_drag || dragging;
 					
 	}
