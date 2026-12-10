@@ -16,7 +16,6 @@ public class GUICollapsible extends GUIElement {
 		{ identifier("collapse_icon"); }
 		@Override public void onSingleClick(GUIInstance gui) {
 			collapsed(!collapsed);
-			icon(collapsed ? IconType.GENERIC_ARROW_RIGHT : IconType.GENERIC_ARROW_DOWN);
 			should_update(true);
 		}
 	};
@@ -57,6 +56,7 @@ public class GUICollapsible extends GUIElement {
 	public GUICollapsible collapsed(boolean b) { 
 		this.collapsed = b; 
 		hidden.set(PredicateKey.HIDDEN, b);
+		collapse_icon.icon(collapsed ? IconType.GENERIC_ARROW_RIGHT : IconType.GENERIC_ARROW_DOWN);
 		should_update(true);
 		should_recalculate_size(true);
 		return this;
