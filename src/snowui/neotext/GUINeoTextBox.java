@@ -189,7 +189,7 @@ public class GUINeoTextBox extends GUIElement implements GUIScrollable.CanHandle
 	}
 
 	public void free() {
-		document().free();
+		//document().free();
 	}
 	
 }
