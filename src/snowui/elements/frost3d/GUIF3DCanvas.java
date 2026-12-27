@@ -49,6 +49,26 @@ public class GUIF3DCanvas extends GUIElement {
 			return null;
 		}
 	}
+	
+	public Vector2i internal_position(GUIInstance gui, Vector2i external) {
+		if (draw_rectangle != null) {
+			Vector2f normalized = draw_rectangle.normalized(external.x, external.y);
+				     normalized.y = 1-normalized.y;
+			return new Vector2i((int) (normalized.x * canvas.width()), (int) (normalized.y * canvas.height()));
+		} else {
+			return null;
+		}
+	}
+	
+	public Vector2i external_position(GUIInstance gui, Vector2i internal) {
+		if (draw_rectangle != null) {
+			Vector2f normalized = new Vector2f(internal.x / (float) canvas.width(), internal.y / (float) canvas.height());
+				     normalized.y = 1-normalized.y;
+			return new Vector2i((int) (normalized.x * draw_rectangle.width()), (int) (normalized.y * draw_rectangle.height())).add(draw_rectangle.left(), draw_rectangle.top());
+		} else {
+			return null;
+		}
+	}
 
 	@Override
 	public void recalculateSize(GUIInstance gui) {
