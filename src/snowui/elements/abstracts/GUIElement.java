@@ -1,6 +1,7 @@
 package snowui.elements.abstracts;
 
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 import frost3d.utility.Rectangle;
 import frost3d.utility.Utility;
@@ -374,11 +375,18 @@ public abstract class GUIElement {
 	public void onHold				(GUIInstance gui)  { }
 	public void onRelease			(GUIInstance gui)  { }
 	public void onHover				(GUIInstance gui)  { }
-	public void onSingleClick		(GUIInstance gui)  { }
+	public void onSingleClick		(GUIInstance gui)  { if (cb_sc != null) cb_sc.accept(gui); }
 	public void onDoubleClick		(GUIInstance gui)  { }
 	public void onManyClick			(GUIInstance gui)  { }
 	public void onAnyNumberOfClicks	(GUIInstance gui)  { }
+
+	// TODO: Kinda hacky, but I've grown to realize overriding methods kinda Sucks
+	// so, todo is change this later to use callbacks once more.
 	
+	protected Consumer<GUIInstance> cb_sc;
+	public GUIElement onSingleClick	(Consumer<GUIInstance> cb) { cb_sc = cb; 			   return this; }
+	public GUIElement onSingleClick	(Runnable			   cb) { cb_sc = (_) -> cb.run();  return this; }
+
 	/* -- Internal callbacks -- */
 	protected void onLimitRectangleChange() { }
 	
